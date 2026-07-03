@@ -3,103 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Cloth Store – Designer Dresses Pakistan</title>
+<title>The Cloth Store – Sale</title>
 <meta name="description" content="Designer dresses and suits at the best prices. Order directly via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --maroon:#7b1e3a; --maroon-dark:#5c1029; --gold:#c9a24b; --cream:#faf6f0;
-    --ink:#2b2320; --muted:#8a7f78; --card:#ffffff; --green:#25d366;
-  }
+  :root{ --ink:#1e1e1e; --gray:#767676; --line:#e6e6e6; --bg:#ffffff; --green:#25d366; }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
-  .sans{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--ink);font-weight:300}
+  a{color:inherit}
+
+  /* Announcement ticker */
+  .ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);font-size:13px;color:#444;padding:7px 0}
+  .ticker span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+  @keyframes tick{to{transform:translateX(-100%)}}
 
   /* Header */
-  header{background:var(--maroon);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-  .topbar{background:var(--maroon-dark);text-align:center;font-size:12.5px;padding:6px 10px;letter-spacing:.5px;font-family:sans-serif}
-  .nav{max-width:1150px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px;flex-wrap:wrap}
-  .logo{font-size:26px;font-weight:bold;letter-spacing:1px;cursor:pointer;user-select:none}
-  .logo span{color:var(--gold)}
-  .nav a.wabtn{background:var(--green);color:#fff;text-decoration:none;padding:9px 16px;border-radius:24px;font-size:14px;font-family:sans-serif;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+  header{position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid var(--line)}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1440px;margin:0 auto;padding:16px 28px}
+  .burger{width:26px;cursor:pointer;justify-self:start}
+  .burger div{height:2px;background:#111;margin:5px 0}
+  .logo{font-family:'Marcellus',serif;font-size:30px;letter-spacing:3px;text-align:center;cursor:pointer;user-select:none;white-space:nowrap}
+  .navlinks{justify-self:end;display:flex;gap:18px;font-size:13px;letter-spacing:1px}
+  .navlinks a{text-decoration:none;text-transform:uppercase}
+  .navlinks a:hover{text-decoration:underline}
 
-  /* Hero */
-  .hero{text-align:center;padding:56px 20px 44px;background:linear-gradient(180deg,#fff 0%,var(--cream) 100%)}
-  .hero .tag{display:inline-block;border:1px solid var(--gold);color:var(--maroon);font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:18px;font-family:sans-serif}
-  .hero h1{font-size:clamp(30px,5vw,50px);color:var(--maroon);font-weight:normal}
-  .hero h1 em{color:var(--gold)}
-  .hero p{color:var(--muted);margin-top:12px;font-size:17px;max-width:560px;margin-left:auto;margin-right:auto}
+  /* Breadcrumb */
+  .crumb{max-width:1440px;margin:0 auto;padding:18px 28px 0;font-size:13px;letter-spacing:1px;color:#333;text-transform:uppercase}
+  .crumb b{font-weight:400}
 
-  /* Filters */
-  .filters{max-width:1150px;margin:0 auto;padding:10px 20px 4px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-family:sans-serif}
-  .chip{border:1px solid #ded3c6;background:#fff;color:var(--ink);padding:7px 16px;border-radius:20px;font-size:13.5px;cursor:pointer;transition:.15s}
-  .chip.active,.chip:hover{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  /* Category circles */
+  .cats{display:flex;gap:44px;justify-content:center;align-items:flex-start;padding:34px 20px 8px;flex-wrap:wrap}
+  .cat{text-align:center;cursor:pointer;width:120px}
+  .cat .ring{width:112px;height:112px;border-radius:50%;overflow:hidden;border:1px solid var(--line);margin:0 auto;transition:.2s;background:#f6f4f0}
+  .cat.active .ring,.cat:hover .ring{box-shadow:0 0 0 2px #111}
+  .cat img{width:100%;height:100%;object-fit:cover}
+  .cat p{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;margin-top:10px;color:#222}
+
+  /* Filter row */
+  .frow{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 28px 8px;font-size:14.5px}
+  .frow .right{display:flex;align-items:center;gap:10px;color:#333}
+  .frow select{font-family:'Jost',sans-serif;font-size:14px;padding:8px 12px;border:1px solid #cfcfcf;background:#fff;color:#111}
+  .frow .count{color:#444}
+  .frow .sep{color:#bbb}
 
   /* Grid */
-  .grid{max-width:1150px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-  .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 3px 14px rgba(60,30,20,.08);display:flex;flex-direction:column;transition:transform .15s}
-  .card:hover{transform:translateY(-4px)}
-  .imgwrap{position:relative;aspect-ratio:3/4;background:#eee4d8;overflow:hidden}
-  .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
-  .badge{position:absolute;top:10px;left:10px;background:var(--maroon);color:#fff;font-size:12px;padding:4px 10px;border-radius:14px;font-family:sans-serif;font-weight:600}
-  .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .brand{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-family:sans-serif;font-weight:700}
-  .pname{font-size:16.5px;line-height:1.3}
-  .prices{display:flex;align-items:baseline;gap:9px;margin-top:2px}
-  .price{color:var(--maroon);font-weight:bold;font-size:18px}
-  .oldprice{color:var(--muted);text-decoration:line-through;font-size:14px}
-  .order{margin-top:auto;padding-top:10px}
-  .order a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-family:sans-serif;font-size:14px;font-weight:600}
-  .order a:hover{filter:brightness(.95)}
-  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0;font-size:17px}
+  .grid{max-width:1440px;margin:0 auto;padding:18px 28px 70px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}.cats{gap:22px}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column}
+  .imgwrap{position:relative;aspect-ratio:3/4;background:#f4f2ee;overflow:hidden}
+  .imgwrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .card:hover .imgwrap img{transform:scale(1.03)}
+  .badge{position:absolute;top:14px;left:14px;width:52px;height:52px;border-radius:50%;background:rgba(120,120,120,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:400}
+  .pname{font-size:16px;font-weight:400;margin-top:14px;line-height:1.35}
+  .sku{font-size:11.5px;letter-spacing:1px;color:var(--gray);text-transform:uppercase;margin-top:3px}
+  .prices{margin-top:6px;font-size:14.5px;display:flex;gap:10px;align-items:baseline}
+  .old{text-decoration:line-through;color:#555}
+  .new{font-weight:600}
+  .sizes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .size{min-width:34px;height:30px;padding:0 8px;border:1px solid #cfcfcf;display:flex;align-items:center;justify-content:center;font-size:12.5px;cursor:pointer;color:#333;background:#fff}
+  .size.sel{background:#111;color:#fff;border-color:#111}
+  .order{margin-top:12px}
+  .order a{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #111;background:#111;color:#fff;text-decoration:none;padding:11px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
+  .order a:hover{background:#fff;color:#111}
+  .order a svg{fill:var(--green)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--gray);padding:60px 0;font-size:16px}
 
   /* Floating WhatsApp */
-  .wafloat{position:fixed;right:18px;bottom:18px;width:56px;height:56px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:60}
-  .wafloat svg{width:30px;height:30px}
+  .wafloat{position:fixed;right:20px;bottom:20px;width:54px;height:54px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:60}
+  .wafloat svg{width:29px;height:29px}
 
-  footer{background:var(--maroon-dark);color:#e9d9cf;text-align:center;padding:28px 20px;font-size:13.5px;font-family:sans-serif}
-  footer .fl{color:var(--gold);font-family:Georgia,serif;font-size:19px;margin-bottom:6px}
+  footer{border-top:1px solid var(--line);text-align:center;padding:34px 20px;font-size:13px;color:#555;letter-spacing:1px}
+  footer .fl{font-family:'Marcellus',serif;font-size:20px;letter-spacing:3px;color:#111;margin-bottom:8px}
+
+  /* Drawer */
+  .drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:#fff;z-index:110;transition:left .25s;padding:34px 26px;border-right:1px solid var(--line)}
+  .drawer.open{left:0}
+  .drawer h3{font-family:'Marcellus',serif;letter-spacing:2px;font-size:18px;margin-bottom:20px}
+  .drawer a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:105;display:none}
+  .scrim.show{display:block}
 
   /* ---------- Admin (hidden) ---------- */
-  .overlay{position:fixed;inset:0;background:rgba(30,15,10,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .overlay{position:fixed;inset:0;background:rgba(20,20,20,.5);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
   .overlay.show{display:flex}
-  .panel{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:26px;font-family:sans-serif}
-  .panel h2{color:var(--maroon);font-family:Georgia,serif;margin-bottom:14px}
-  .panel label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px;color:#555}
-  .panel input,.panel select{width:100%;padding:9px 11px;border:1px solid #d8cec4;border-radius:8px;font-size:14px}
+  .panel{background:#fff;max-width:540px;width:100%;max-height:92vh;overflow-y:auto;padding:30px}
+  .panel h2{font-family:'Marcellus',serif;letter-spacing:2px;margin-bottom:16px;font-weight:400}
+  .panel label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:13px 0 5px;color:#555}
+  .panel input,.panel select{width:100%;padding:10px 12px;border:1px solid #cfcfcf;font-size:14px;font-family:'Jost',sans-serif}
   .panel .row{display:flex;gap:10px}
   .panel .row>div{flex:1}
-  .btn{background:var(--maroon);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px}
-  .btn.sec{background:#efe7dd;color:var(--ink)}
-  .btn.danger{background:#b3392f}
-  .alist{margin-top:18px;border-top:1px solid #eee;padding-top:10px}
-  .aitem{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f2ece4;font-size:13.5px}
-  .aitem img{width:38px;height:48px;object-fit:cover;border-radius:6px}
-  .aitem button{margin-left:auto;background:none;border:none;color:#b3392f;cursor:pointer;font-size:13px}
-  .note{font-size:12px;color:#8a7f78;margin-top:10px;line-height:1.5}
-  .msg{font-size:13px;margin-top:10px;color:var(--maroon);font-weight:600}
-  details{margin-top:16px;font-size:13px}
-  details summary{cursor:pointer;font-weight:600;color:#555}
+  .btn{background:#111;color:#fff;border:1px solid #111;padding:11px 20px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:18px;font-family:'Jost',sans-serif}
+  .btn.sec{background:#fff;color:#111}
+  .alist{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+  .aitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .aitem img{width:38px;height:48px;object-fit:cover}
+  .aitem button{margin-left:auto;background:none;border:none;color:#a33;cursor:pointer;font-size:13px}
+  .note{font-size:12px;color:var(--gray);margin-top:10px;line-height:1.6}
+  .msg{font-size:13px;margin-top:10px;color:#111;font-weight:500}
+  details{margin-top:18px;font-size:13px}
+  details summary{cursor:pointer;font-weight:500;letter-spacing:.5px}
 </style>
 </head>
 <body>
 
+<div class="ticker"><span>✦ In Pakistan, flat delivery fee applies on all orders &nbsp;·&nbsp; Free consultation &amp; order booking on WhatsApp &nbsp;·&nbsp; Premium designer fabrics &nbsp;·&nbsp; Nationwide delivery ✦&nbsp;&nbsp;&nbsp;&nbsp;✦ In Pakistan, flat delivery fee applies on all orders &nbsp;·&nbsp; Free consultation &amp; order booking on WhatsApp &nbsp;·&nbsp; Premium designer fabrics &nbsp;·&nbsp; Nationwide delivery ✦</span></div>
+
 <header>
-  <div class="topbar">✦ Free Consultation on WhatsApp · Nationwide Delivery · Premium Designer Fabrics ✦</div>
   <div class="nav">
-    <div class="logo" id="logo">The Cloth <span>Store</span></div>
-    <a class="wabtn" id="navwa" href="#" target="_blank" rel="noopener">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.7.9-.5 1.2.7 1.2 1.6 2 2.8 2.6.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .1 0 .8-.2 1.4z"/></svg>
-      WhatsApp Us</a>
+    <div class="burger" id="burger" aria-label="Menu"><div></div><div></div><div></div></div>
+    <div class="logo" id="logo">THE CLOTH STORE</div>
+    <div class="navlinks">
+      <a href="#products">Sale</a>
+      <a href="#" id="navwa" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="tag">Premium Designer Collection</div>
-  <h1>Designer Dresses <em>&amp; Suits</em></h1>
-  <p>Handpicked lawn, chiffon and embroidered collections at the best prices. Tap any dress to order instantly on WhatsApp.</p>
-</section>
+<div class="drawer" id="drawer">
+  <h3>THE CLOTH STORE</h3>
+  <div id="drawerLinks"></div>
+</div>
+<div class="scrim" id="scrim"></div>
 
-<div class="filters" id="filters"></div>
+<div class="crumb">HOME &nbsp;›&nbsp; <b>SALE</b></div>
+
+<div class="cats" id="cats"></div>
+
+<div class="frow">
+  <div>&#9776;&nbsp; Filter</div>
+  <div class="right">
+    <span class="count" id="count">— Items</span><span class="sep">|</span>
+    <span>Sort By:</span>
+    <select id="sort" onchange="render()">
+      <option value="feat">Featured</option>
+      <option value="lo">Price: Low to High</option>
+      <option value="hi">Price: High to Low</option>
+      <option value="off">Biggest Discount</option>
+    </select>
+  </div>
+</div>
+
 <main class="grid" id="grid"></main>
 
 <a class="wafloat" id="floatwa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -107,14 +153,14 @@
 </a>
 
 <footer>
-  <div class="fl">The Cloth <span style="color:#fff">Store</span></div>
-  © 2026 The Cloth Store · Order &amp; enquiries via WhatsApp
+  <div class="fl">THE CLOTH STORE</div>
+  © 2026 The Cloth Store · Orders &amp; enquiries via WhatsApp
 </footer>
 
-<!-- Hidden admin: open site with #admin at the end of the URL -->
+<!-- Hidden admin: open site with #admin, or tap the logo 5 times -->
 <div class="overlay" id="loginOverlay">
   <div class="panel" style="max-width:360px">
-    <h2>Admin Login</h2>
+    <h2>ADMIN LOGIN</h2>
     <label>Password</label>
     <input type="password" id="adminPass" placeholder="Enter admin password">
     <div class="msg" id="loginMsg"></div>
@@ -125,20 +171,19 @@
 
 <div class="overlay" id="adminOverlay">
   <div class="panel">
-    <h2>Manage Products</h2>
+    <h2>MANAGE PRODUCTS</h2>
+    <label>Dress Name</label><input id="pName" placeholder="e.g. Stitched Embroidered Lawn Suit">
     <div class="row">
-      <div><label>Dress Name</label><input id="pName" placeholder="e.g. Embroidered Lawn Suit"></div>
-    </div>
-    <div class="row">
-      <div><label>Brand / Collection</label><input id="pBrand" placeholder="e.g. Luxury Lawn"></div>
+      <div><label>Article Code</label><input id="pSku" placeholder="e.g. TCS26LAWN01 (optional)"></div>
       <div><label>Category</label>
-        <select id="pCat"><option>Lawn</option><option>Chiffon</option><option>Embroidered</option><option>Pret</option><option>Velvet</option><option>Other</option></select>
+        <select id="pCat"><option>Lawn</option><option>Chiffon</option><option>Embroidered</option><option>Ready to Wear</option><option>Unstitched</option><option>Velvet</option><option>Other</option></select>
       </div>
     </div>
     <div class="row">
-      <div><label>Price (PKR)</label><input id="pPrice" type="number" placeholder="6990"></div>
-      <div><label>Old Price (optional)</label><input id="pOld" type="number" placeholder="9990"></div>
+      <div><label>Price (PKR)</label><input id="pPrice" type="number" placeholder="7990"></div>
+      <div><label>Old Price (optional)</label><input id="pOld" type="number" placeholder="11990"></div>
     </div>
+    <label>Sizes (comma separated)</label><input id="pSizes" placeholder="XS,S,M,L" value="XS,S,M,L">
     <label>Dress Picture</label>
     <input type="file" id="pImg" accept="image/*">
     <button class="btn" onclick="addProduct()">Add Product</button>
@@ -151,7 +196,7 @@
       <summary>Publish to website (GitHub sync)</summary>
       <p class="note">Without this, new products are saved only in <b>this browser</b>. To make them visible to all visitors, paste a GitHub token (with <i>repo</i> scope) — products will be saved to <code>products.json</code> in this site's repository.</p>
       <label>GitHub Token</label><input id="ghToken" placeholder="ghp_...">
-      <label>Repository (owner/repo)</label><input id="ghRepo" placeholder="username/cloth-store">
+      <label>Repository (owner/repo)</label><input id="ghRepo" placeholder="wishshery/cloth-store" value="wishshery/cloth-store">
       <button class="btn" onclick="publishGitHub()">Publish All Products</button>
     </details>
     <p class="note">Admin access: add <b>#admin</b> to the site URL, or tap the logo 5 times. Change the password in the code (ADMIN_PASSWORD).</p>
@@ -165,70 +210,96 @@ const ADMIN_PASSWORD  = "cloth@123";          // <-- change this before sharing 
 const STORE_NAME      = "The Cloth Store";
 /* ========================================== */
 
-const FALLBACK_IMG = c => `data:image/svg+xml;utf8,${encodeURIComponent(
-`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='600' height='800' fill='${c||"#e8dccb"}'/><text x='300' y='380' font-size='120' text-anchor='middle'>👗</text><text x='300' y='470' font-size='30' fill='#7b1e3a' text-anchor='middle' font-family='Georgia'>${STORE_NAME}</text></svg>`)}`;
+const FALLBACK_IMG = () => `data:image/svg+xml;utf8,${encodeURIComponent(
+`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='600' height='800' fill='#f4f2ee'/><text x='300' y='380' font-size='110' text-anchor='middle'>👗</text><text x='300' y='470' font-size='28' fill='#1e1e1e' text-anchor='middle' font-family='Georgia' letter-spacing='4'>THE CLOTH STORE</text></svg>`)}`;
 
 const DEFAULTS = [
- {n:"Unstitched Embroidered Lawn 3pc", b:"Luxury Lawn", c:"Lawn", p:7990, o:11990, img:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=70"},
- {n:"Embroidered Chiffon Suit", b:"Eid Edit", c:"Chiffon", p:12490, o:16990, img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=70"},
- {n:"Printed Lawn 2pc – Summer", b:"Summer Sale", c:"Lawn", p:3490, o:5490, img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=70"},
- {n:"Luxury Pret Formal Dress", b:"Ready to Wear", c:"Pret", p:14990, o:19990, img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=70"},
- {n:"Embroidered Khaddar Suit", b:"Winter Sale", c:"Embroidered", p:5990, o:8990, img:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=70"},
- {n:"Velvet Shawl Collection", b:"Winter Luxe", c:"Velvet", p:9990, o:13990, img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=70"},
- {n:"Digital Printed Lawn 3pc", b:"Spring Sale", c:"Lawn", p:4290, o:6490, img:"https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?w=600&q=70"},
- {n:"Chiffon Dupatta Suit – Festive", b:"Eid Edit", c:"Chiffon", p:10990, o:14990, img:"https://images.unsplash.com/photo-1583243552802-94ccb4200150?w=600&q=70"},
+ {n:"Stitched Embroidered Slub Lawn Suit", k:"TCS26ESE01", c:"Lawn", p:11990, o:17130, s:"XS,S,M,L,XL", img:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=70"},
+ {n:"Stitched Printed Brochia Shirt + Culotte", k:"TCS26ESE02", c:"Ready to Wear", p:7970, o:11300, s:"XS,M,S,L", img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=70"},
+ {n:"Stitched Printed Satin Shirt + Culotte", k:"TCS26STP04", c:"Ready to Wear", p:9338, o:13330, s:"S,M,L", img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=70"},
+ {n:"Stitched Printed Viscose Shirt + Culotte", k:"TCS26BSP70", c:"Ready to Wear", p:4427, o:6323, s:"XS,S,M,L", img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=70"},
+ {n:"Unstitched Embroidered Khaddar 3pc", k:"TCS26KHD05", c:"Unstitched", p:5990, o:8990, s:"", img:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=70"},
+ {n:"Embroidered Chiffon Festive Suit", k:"TCS26CHF06", c:"Chiffon", p:12490, o:16990, s:"XS,S,M,L", img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600&q=70"},
+ {n:"Digital Printed Lawn 3pc – Summer", k:"TCS26LWN07", c:"Lawn", p:4290, o:6490, s:"", img:"https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?w=600&q=70"},
+ {n:"Embroidered Velvet Shawl Suit", k:"TCS26VLV08", c:"Velvet", p:9990, o:13990, s:"S,M,L", img:"https://images.unsplash.com/photo-1583243552802-94ccb4200150?w=600&q=70"},
 ];
 
 let products = [];
 let filter = "All";
+const selSize = {};   // card index -> chosen size
 
 function loadProducts(){
-  // 1) local admin additions
   let local = [];
   try{ local = JSON.parse(localStorage.getItem("tcs_products")||"[]"); }catch(e){}
-  // 2) published products.json (visible to everyone), falls back to defaults
   fetch("products.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(pub=>{
     const base = (pub && pub.length) ? pub : DEFAULTS;
     products = base.concat(local.filter(l=>!base.some(b=>b.n===l.n && b.p===l.p)));
-    render();
-  }).catch(()=>{ products = DEFAULTS.concat(local); render(); });
+    render(); renderCats();
+  }).catch(()=>{ products = DEFAULTS.concat(local); render(); renderCats(); });
 }
 
-function waLink(p){
-  const t = `Hello ${STORE_NAME}! I would like to order:\n\n👗 ${p.n}\n💰 PKR ${Number(p.p).toLocaleString()}\n\nPlease share details.`;
+function waLink(p, size){
+  let t = `Hello ${STORE_NAME}! I would like to order:\n\n👗 ${p.n}`;
+  if(p.k) t += `\n#️⃣ Article: ${p.k}`;
+  if(size) t += `\n📏 Size: ${size}`;
+  t += `\n💰 PKR ${Number(p.p).toLocaleString()}\n\nPlease share details.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
 }
 
-function render(){
-  // filters
+function renderCats(){
   const cats = ["All", ...new Set(products.map(p=>p.c))];
-  document.getElementById("filters").innerHTML = cats.map(c=>
-    `<button class="chip ${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
-  // grid
-  const list = products.filter(p=>filter==="All"||p.c===filter);
+  document.getElementById("cats").innerHTML = cats.map(c=>{
+    const sample = c==="All" ? products[0] : products.find(p=>p.c===c);
+    const img = sample ? sample.img : FALLBACK_IMG();
+    return `<div class="cat ${c===filter?'active':''}" onclick="setFilter('${c.replace(/'/g,"\\'")}')">
+      <div class="ring"><img src="${img}" alt="${c}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_IMG()"></div>
+      <p>${c==="All"?"All Sale":c}</p></div>`;
+  }).join("");
+  document.getElementById("drawerLinks").innerHTML =
+    cats.map(c=>`<a onclick="setFilter('${c.replace(/'/g,"\\'")}');toggleDrawer(false)">${c==="All"?"All Sale":c}</a>`).join("");
+}
+
+function render(){
+  let list = products.map((p,i)=>({...p,_i:i})).filter(p=>filter==="All"||p.c===filter);
+  const mode = document.getElementById("sort").value;
+  if(mode==="lo") list.sort((a,b)=>a.p-b.p);
+  if(mode==="hi") list.sort((a,b)=>b.p-a.p);
+  if(mode==="off") list.sort((a,b)=>((b.o?1-b.p/b.o:0)-(a.o?1-a.p/a.o:0)));
+  document.getElementById("count").textContent = list.length+" Items";
   const g = document.getElementById("grid");
-  if(!list.length){ g.innerHTML = `<div class="empty">No dresses in this category yet.</div>`; return; }
+  if(!list.length){ g.innerHTML = `<div class="empty">No items in this category yet.</div>`; return; }
   g.innerHTML = list.map(p=>{
     const off = p.o && p.o>p.p ? Math.round((1-p.p/p.o)*100) : 0;
+    const sizes = (p.s||"").split(",").map(s=>s.trim()).filter(Boolean);
     return `<article class="card">
       <div class="imgwrap">
-        ${off?`<span class="badge">${off}% OFF</span>`:""}
+        ${off?`<span class="badge">-${off}%</span>`:""}
         <img src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_IMG()">
       </div>
-      <div class="cbody">
-        <div class="brand">${p.b||""}</div>
-        <div class="pname">${p.n}</div>
-        <div class="prices"><span class="price">PKR ${Number(p.p).toLocaleString()}</span>
-          ${p.o?`<span class="oldprice">PKR ${Number(p.o).toLocaleString()}</span>`:""}</div>
-        <div class="order"><a href="${waLink(p)}" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-          Order on WhatsApp</a></div>
-      </div></article>`;
+      <div class="pname">${p.n}</div>
+      ${p.k?`<div class="sku">${p.k}</div>`:""}
+      <div class="prices">${p.o?`<span class="old">Rs.${Number(p.o).toLocaleString()}</span>`:""}
+        <span class="new">Rs.${Number(p.p).toLocaleString()}</span></div>
+      ${sizes.length?`<div class="sizes">${sizes.map(s=>
+        `<span class="size ${selSize[p._i]===s?'sel':''}" onclick="pickSize(${p._i},'${s}')">${s}</span>`).join("")}</div>`:""}
+      <div class="order"><a href="${waLink(p, selSize[p._i])}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+        Order on WhatsApp</a></div>
+    </article>`;
   }).join("");
 }
-function setFilter(c){ filter=c; render(); }
+function pickSize(i,s){ selSize[i]=selSize[i]===s?undefined:s; render(); }
+function setFilter(c){ filter=c; render(); renderCats(); document.getElementById("grid").scrollIntoView({behavior:"smooth"}); }
 
-/* ---- general WhatsApp buttons ---- */
+/* Drawer */
+function toggleDrawer(open){
+  document.getElementById("drawer").classList.toggle("open", open);
+  document.getElementById("scrim").classList.toggle("show", open);
+}
+document.getElementById("burger").onclick = ()=>toggleDrawer(true);
+document.getElementById("scrim").onclick = ()=>toggleDrawer(false);
+
+/* General WhatsApp buttons */
 const gwa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello "+STORE_NAME+"! I have a question about your collection.")}`;
 document.getElementById("navwa").href = gwa;
 document.getElementById("floatwa").href = gwa;
@@ -277,13 +348,14 @@ async function addProduct(){
   if(!n||!p){ msg.textContent="Name and price are required."; return; }
   const f=document.getElementById("pImg").files[0];
   const img = f ? await compressImage(f) : FALLBACK_IMG();
-  const item={ n, b:document.getElementById("pBrand").value.trim(),
+  const item={ n, k:document.getElementById("pSku").value.trim(),
     c:document.getElementById("pCat").value, p,
-    o:Number(document.getElementById("pOld").value)||null, img };
+    o:Number(document.getElementById("pOld").value)||null,
+    s:document.getElementById("pSizes").value.trim(), img };
   const local=JSON.parse(localStorage.getItem("tcs_products")||"[]");
   local.push(item); localStorage.setItem("tcs_products",JSON.stringify(local));
-  products.push(item); render(); renderAdminList();
-  ["pName","pBrand","pPrice","pOld"].forEach(id=>document.getElementById(id).value="");
+  products.push(item); render(); renderCats(); renderAdminList();
+  ["pName","pSku","pPrice","pOld"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("pImg").value="";
   msg.textContent="Added ✓ (saved in this browser — use Publish to make it live for everyone)";
 }
@@ -292,7 +364,7 @@ function renderAdminList(){
   const local=JSON.parse(localStorage.getItem("tcs_products")||"[]");
   document.getElementById("alist").innerHTML =
     (local.length?`<b style="font-size:13px">Your added products (${local.length})</b>`:`<span class="note">No products added from this browser yet.</span>`)+
-    local.map((p,i)=>`<div class="aitem"><img src="${p.img}"><span>${p.n} — PKR ${p.p}</span>
+    local.map((p,i)=>`<div class="aitem"><img src="${p.img}"><span>${p.n} — Rs.${p.p}</span>
       <button onclick="delProduct(${i})">Delete</button></div>`).join("");
 }
 function delProduct(i){
@@ -308,7 +380,6 @@ async function publishGitHub(){
   if(!token||!repo){ msg.textContent="Token and repository are required."; return; }
   msg.textContent="Publishing…";
   const local=JSON.parse(localStorage.getItem("tcs_products")||"[]");
-  // published list = current defaults/published + local additions
   let base=[];
   try{ const r=await fetch("products.json?v="+Date.now()); if(r.ok) base=await r.json(); }catch(e){}
   if(!base.length) base=DEFAULTS;
