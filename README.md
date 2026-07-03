@@ -1,1 +1,1 @@
-# cloth-store
+# cloth-store – The Cloth Store website
